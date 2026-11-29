@@ -2,6 +2,21 @@
 
 A clean, readable, zero-`sudo` Neovim (`v0.11+` / `v0.12`) configuration mirroring **Zed's Vim editing experience** + **`flash.nvim`**, focused on **agentic code review**, **assignment scratchpads**, and **Antigravity CLI (`agy`)** integration.
 
+## Install
+
+- **macOS**
+  ```sh
+  git clone https://github.com/jakehukkanen/nvim.git ~/.config/nvim
+  ```
+- **Linux**
+  ```sh
+  git clone https://github.com/jakehukkanen/nvim.git ~/.config/nvim
+  ```
+- **Windows (PowerShell)**
+  ```powershell
+  git clone https://github.com/jakehukkanen/nvim.git "$env:LOCALAPPDATA\nvim"
+  ```
+
 ## Module Layout
 
 ```text
