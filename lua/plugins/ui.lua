@@ -1,5 +1,5 @@
 -- ============================================================================
--- lua/plugins/ui.lua — Minimal Zed-style Statusline, Buffer Bar & Winbar
+-- lua/plugins/ui.lua — Minimal Zed-style Statusline & Buffer Bar
 -- ============================================================================
 -- Automatically switches between Nerd Font glyphs and pure ASCII when you
 -- press `<leader>un`.
@@ -19,21 +19,6 @@ local function active_lsp_names()
   return "LSP:" .. table.concat(names, ",")
 end
 
-local function should_show_winbar()
-  local normal_wins = 0
-  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-    if vim.api.nvim_win_get_config(win).relative == "" then
-      normal_wins = normal_wins + 1
-      if normal_wins > 1 then
-        return true
-      end
-    end
-  end
-
-  local rel = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
-  return rel:find("[/\\]") ~= nil
-end
-
 local function build_lualine_opts()
   local nf = ui_state.nerd_font()
   local ic = ui_state.icons()
@@ -46,9 +31,6 @@ local function build_lualine_opts()
       icons_enabled = nf,
       component_separators = { left = sep, right = sep },
       section_separators = { left = "", right = "" },
-      disabled_filetypes = {
-        winbar = { "snacks_picker_list", "snacks_terminal", "agy", "DiffviewFiles", "trouble" },
-      },
     },
     sections = {
       lualine_a = { "mode" },
@@ -121,29 +103,6 @@ local function build_lualine_opts()
           cond = function()
             return #vim.api.nvim_list_tabpages() > 1
           end,
-        },
-      },
-    },
-    -- Subtle Zed-style breadcrumb header (only for nested paths or multiple splits)
-    winbar = {
-      lualine_c = {
-        {
-          "filename",
-          path = 1,
-          cond = should_show_winbar,
-          symbols = {
-            modified = " " .. ic.ui.modified,
-            readonly = " " .. ic.ui.readonly,
-          },
-        },
-      },
-    },
-    inactive_winbar = {
-      lualine_c = {
-        {
-          "filename",
-          path = 1,
-          cond = should_show_winbar,
         },
       },
     },

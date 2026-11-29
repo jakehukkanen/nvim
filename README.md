@@ -27,7 +27,7 @@ A clean, readable, zero-`sudo` Neovim (`v0.11+` / `v0.12`) configuration mirrori
         ├── completion.lua      # blink.cmp (SuperTab) + friendly-snippets
         ├── formatting.lua      # conform.nvim (format on save ON by default)
         ├── review.lua          # diffview.nvim + gitsigns.nvim + trouble.nvim
-        └── ui.lua              # Minimal Zed-style lualine statusline, buffer bar & winbar
+        └── ui.lua              # Minimal Zed-style lualine statusline & buffer bar
 ```
 
 ## Keybindings Cheatsheet
