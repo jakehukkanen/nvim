@@ -170,7 +170,7 @@ return {
 
       require("mason-lspconfig").setup({
         ensure_installed = mason_ensure,
-        automatic_enable = true,
+        automatic_enable = { exclude = { "copilot" } },
       })
 
       -- Explicitly enable every server whose binary is already on PATH (NixOS / system)
@@ -188,6 +188,8 @@ return {
           vim.lsp.enable(name)
         end
       end
+
+      require("config.copilot").setup()
     end,
   },
 }

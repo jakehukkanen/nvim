@@ -16,6 +16,21 @@ return {
       return {
         keymap = {
           preset = "super-tab",
+          ["<Tab>"] = {
+            function(cmp)
+              if cmp.snippet_active() then
+                return cmp.accept()
+              end
+              if cmp.is_menu_visible() then
+                return cmp.select_and_accept()
+              end
+            end,
+            function()
+              return vim.lsp.inline_completion.get()
+            end,
+            "snippet_forward",
+            "fallback",
+          },
         },
         appearance = {
           nerd_font_variant = "mono",

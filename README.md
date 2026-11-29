@@ -11,11 +11,12 @@ A clean, readable, zero-`sudo` Neovim (`v0.11+` / `v0.12`) configuration mirrori
 │   └── packages.nix            # Copy-paste NixOS / Home Manager LSP & tool list
 └── lua/
     ├── config/
-    │   ├── ui_state.lua        # Persistent Nerd Font, theme & autoformat state
+    │   ├── ui_state.lua        # Persistent Nerd Font, theme, autoformat & Copilot state
     │   ├── options.lua         # Zed-like defaults (autoread, undo, splits, etc.)
     │   ├── keymaps.lua         # Core & Vim-safe keymaps
     │   ├── autocmds.lua        # Auto-reload on agent edits, yank hl, indents
     │   ├── agy.lua             # Right-side Antigravity CLI (`agy`) drawer
+    │   ├── copilot.lua         # Native GitHub Copilot inline completions + toggle
     │   └── lazy.lua            # Zero-sudo lazy.nvim bootstrapper
     └── plugins/
         ├── colorschemes.lua    # Ayu Mirage (default), One Dark Pro, Kanagawa Dragon
@@ -38,7 +39,8 @@ A clean, readable, zero-`sudo` Neovim (`v0.11+` / `v0.12`) configuration mirrori
 | :--- | :--- | :--- |
 | `<Space>` | n/v | Leader & Localleader |
 | `jk` | i | Escape to Normal mode |
-| `<Tab>` / `<S-Tab>` | i | SuperTab completion & snippet navigation |
+| `<Tab>` / `<S-Tab>` | i | SuperTab completion (menu → Copilot ghost text → snippet → Tab) |
+| `<M-]>` / `<M-[>` | i | Cycle next / previous Copilot inline suggestion |
 | `s` | n/x/o | `flash.nvim` jump |
 | `<leader>s` | n/x/o | `flash.nvim` Treesitter select (`S` stays standard Vim) |
 | `<C-h/j/k/l>` | n/t | Move between splits (including `agy` & terminal drawers) |
@@ -101,6 +103,7 @@ A clean, readable, zero-`sudo` Neovim (`v0.11+` / `v0.12`) configuration mirrori
 | `<leader>un` | n | **Toggle Nerd Font icons ON / OFF** (ASCII mode for uni terminals) |
 | `<leader>uc` | n | **Switch Colorscheme** (Ayu Mirage, One Dark Pro, Kanagawa Dragon) |
 | `<leader>uf` / `uh` / `uw` / `ud` | n | Toggle autoformat / inlay hints / line wrap / diagnostic virtual text |
+| `<leader>ua` | n | **Toggle Copilot inline completions ON / OFF** (`:LspCopilotSignIn` / `:LspCopilotSignOut`) |
 
 ---
 
@@ -127,7 +130,8 @@ A clean, readable, zero-`sudo` Neovim (`v0.11+` / `v0.12`) configuration mirrori
    curl -sL "https://github.com/sharkdp/fd/releases/download/${FD_VER}/fd-${FD_VER}-x86_64-unknown-linux-musl.tar.gz" \
      | tar -xz --strip-components=1 -C ~/.local/bin --wildcards '*/fd'
    ```
-4. On terminals without Nerd Fonts, press `<leader>un` (persisted automatically) or launch with:
+4. For **Copilot (`<leader>ua`)** on University workstations without `node` ≥ 20, unpack the official Node.js Linux tarball into `~/.local` (`curl -sL https://nodejs.org/dist/v22.14.0/node-v22.14.0-linux-x64.tar.xz | tar -xJ -C ~/.local --strip-components=1`).
+5. On terminals without Nerd Fonts, press `<leader>un` (persisted automatically) or launch with:
    ```bash
    NVIM_NO_NERD_FONT=1 nvim
    ```
@@ -135,5 +139,5 @@ A clean, readable, zero-`sudo` Neovim (`v0.11+` / `v0.12`) configuration mirrori
 ## NixOS Setup (LSPs & `agy`)
 
 - **LSPs:** `lua/plugins/lsp.lua` automatically detects `/etc/NIXOS`.
-  - **Pure Nix (recommended):** Add the packages in `nix/packages.nix` to `home.packages` or a project `devShell`. Mason will skip dynamic downloads and Neovim will use your Nix-built LSPs directly from `PATH`.
+  - **Pure Nix (recommended):** Add the packages in `nix/packages.nix` to `home.packages` or a project `devShell`. Mason will skip dynamic downloads and Neovim will use your Nix-built LSPs directly from `PATH`. For Copilot, uncomment `copilot-language-server` in `nix/packages.nix` (requires `nixpkgs.config.allowUnfree = true;`).
   - **Mason + `agy` via `nix-ld`:** Add `programs.nix-ld.enable = true;` to `configuration.nix` to let both Mason binaries and the prebuilt `agy` binary execute seamlessly (or install `agy` via the `antigravity-nix` community flake / `buildFHSEnv`).

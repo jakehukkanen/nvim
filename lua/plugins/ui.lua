@@ -86,6 +86,11 @@ local function build_lualine_opts()
         { active_lsp_names },
         {
           function()
+            return ui_state.copilot() and "ai: on" or "ai: off"
+          end,
+        },
+        {
+          function()
             return ui_state.autoformat() and "" or "[fmt:off]"
           end,
         },

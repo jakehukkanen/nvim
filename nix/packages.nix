@@ -44,4 +44,7 @@ with pkgs; [
   stylua
   nil
   nixfmt-rfc-style
+
+  # GitHub Copilot inline completions (unfree — requires nixpkgs.config.allowUnfree = true)
+  # copilot-language-server
 ]

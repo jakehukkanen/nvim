@@ -16,6 +16,7 @@ M.defaults = {
   nerd_font = true,
   colorscheme = "ayu-mirage",
   autoformat = true,
+  copilot = false,
 }
 
 M.state = vim.deepcopy(M.defaults)
@@ -68,6 +69,15 @@ end
 
 function M.set_colorscheme(name)
   M.state.colorscheme = name
+  M.save()
+end
+
+function M.copilot()
+  return M.state.copilot == true
+end
+
+function M.set_copilot(enabled)
+  M.state.copilot = enabled == true
   M.save()
 end
 
