@@ -32,7 +32,7 @@ require("lazy").setup({
     lazy = false,
   },
   install = {
-    colorscheme = { "onedark", "habamax" },
+    colorscheme = { "ayu-mirage", "habamax" },
   },
   rocks = {
     enabled = false, -- Avoids needing luarocks/system build deps on uni machines

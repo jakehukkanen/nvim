@@ -19,9 +19,14 @@ A clean, readable, zero-`sudo` Neovim (`v0.11+` / `v0.12`) configuration mirrori
 
 ## Module Layout
 
+> For architecture details, invariants, and step-by-step playbooks for adding new languages, UI elements, toggles, or keymaps, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (and [`AGENTS.md`](AGENTS.md) for agentic edits).
+
 ```text
 ~/.config/nvim/
 ├── init.lua                    # Entrypoint: leader, core modules, lazy.nvim
+├── AGENTS.md                   # Guardrails for agentic maintenance
+├── docs/
+│   └── ARCHITECTURE.md         # Boot order, invariants & extension playbooks
 ├── nix/
 │   └── packages.nix            # Copy-paste NixOS / Home Manager LSP & tool list
 └── lua/

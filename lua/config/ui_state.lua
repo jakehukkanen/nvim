@@ -6,6 +6,7 @@
 --   - nerd_font   (toggle with <leader>un, or force off via NVIM_NO_NERD_FONT=1)
 --   - colorscheme (pick with <leader>uc)
 --   - autoformat  (toggle with <leader>uf)
+--   - copilot     (toggle with <leader>ua)
 -- ============================================================================
 
 local M = {}
@@ -106,19 +107,13 @@ function M.icons()
         added = " ",
         modified = " ",
         removed = " ",
-        staged = "●",
-        unstaged = "○",
-        untracked = "?",
       },
       ui = {
         folder_closed = " ",
         folder_open = " ",
-        folder_empty = " ",
         file = "󰈚 ",
         modified = "●",
         readonly = "",
-        separator = "│",
-        prompt = " ",
       },
       kinds = {
         Text = "󰉿",
@@ -163,19 +158,13 @@ function M.icons()
       added = "+",
       modified = "~",
       removed = "-",
-      staged = "+",
-      unstaged = "*",
-      untracked = "?",
     },
     ui = {
       folder_closed = "[+] ",
       folder_open = "[-] ",
-      folder_empty = "[ ] ",
       file = "    ",
       modified = "*",
       readonly = "RO",
-      separator = "|",
-      prompt = "> ",
     },
     kinds = {
       Text = "txt",

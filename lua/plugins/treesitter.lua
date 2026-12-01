@@ -37,7 +37,7 @@ return {
       local ts = require("nvim-treesitter")
       ts.setup({})
 
-      -- Only auto-install parsers when the tree-sitter CLI or a C compiler is present
+      -- Only auto-install parsers when the tree-sitter CLI is present
       if vim.fn.executable("tree-sitter") == 1 then
         pcall(ts.install, PARSERS)
       end
@@ -47,9 +47,9 @@ return {
         group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
         callback = function(ev)
           local ok = pcall(vim.treesitter.start, ev.buf)
-          if ok then
-            vim.wo.foldmethod = "expr"
-            vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+          if ok and ev.buf == vim.api.nvim_get_current_buf() then
+            vim.wo[0].foldmethod = "expr"
+            vim.wo[0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
           end
         end,
       })

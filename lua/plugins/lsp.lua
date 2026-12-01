@@ -188,8 +188,6 @@ return {
           vim.lsp.enable(name)
         end
       end
-
-      require("config.copilot").setup()
     end,
   },
 }
