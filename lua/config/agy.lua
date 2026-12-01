@@ -59,7 +59,6 @@ local function open_drawer_win(buf)
   vim.wo[win].relativenumber = false
   vim.wo[win].signcolumn = "no"
   vim.wo[win].winfixwidth = true
-  vim.wo[win].winbar = ""
   vim.wo[win].spell = false
 
   state.win = win

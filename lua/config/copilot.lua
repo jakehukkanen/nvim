@@ -41,7 +41,7 @@ local function ensure_lspconfig_loaded()
   end
 end
 
-local function ensure_installed(cb)
+local function ensure_installed(cb, on_fail)
   ensure_lspconfig_loaded()
 
   -- Already on PATH (e.g. NixOS, global npm, or Mason bin dir)
@@ -56,12 +56,14 @@ local function ensure_installed(cb)
       vim.log.levels.WARN,
       { title = "Copilot" }
     )
+    if on_fail then on_fail() end
     return
   end
 
   local ok_reg, registry = pcall(require, "mason-registry")
   if not ok_reg then
     vim.notify("Mason registry not available; cannot install copilot-language-server.", vim.log.levels.ERROR, { title = "Copilot" })
+    if on_fail then on_fail() end
     return
   end
 
@@ -69,6 +71,7 @@ local function ensure_installed(cb)
     local ok_pkg, pkg = pcall(registry.get_package, "copilot-language-server")
     if not ok_pkg then
       vim.notify("Package `copilot-language-server` not found in Mason registry.", vim.log.levels.ERROR, { title = "Copilot" })
+      if on_fail then on_fail() end
       return
     end
 
@@ -83,6 +86,7 @@ local function ensure_installed(cb)
         vim.log.levels.WARN,
         { title = "Copilot" }
       )
+      if on_fail then on_fail() end
       return
     end
 
@@ -93,6 +97,7 @@ local function ensure_installed(cb)
     end))
     pkg:once("install:failed", vim.schedule_wrap(function()
       vim.notify("Failed to install `copilot-language-server`. Check `:MasonLog`.", vim.log.levels.ERROR, { title = "Copilot" })
+      if on_fail then on_fail() end
     end))
     pkg:install()
   end
@@ -109,6 +114,8 @@ function M.apply(enabled)
     ensure_installed(function()
       vim.lsp.enable("copilot", true)
       vim.lsp.inline_completion.enable(true)
+    end, function()
+      ui_state.set_copilot(false)
     end)
   else
     vim.lsp.inline_completion.enable(false)
@@ -125,13 +132,7 @@ function M.toggle()
   vim.notify("Copilot: " .. (on and "ON" or "OFF"), vim.log.levels.INFO, { title = "Copilot" })
 end
 
-local setup_done = false
-
 function M.setup()
-  if setup_done then
-    return
-  end
-  setup_done = true
 
   -- Skip secret files (.env*, *.pem, *.key); otherwise attach anywhere
   vim.lsp.config("copilot", {
